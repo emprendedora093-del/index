@@ -1,0 +1,35 @@
+PROMETEO v3.1 — prototipo educativo
+
+ARCHIVOS
+- index.html: aplicación.
+- manifest.webmanifest: metadatos PWA.
+- sw.js: caché para carga sin conexión después de la primera visita.
+- icon.svg, icon-192.png e icon-512.png: iconos de la aplicación.
+
+PRUEBA
+Abre index.html para una comprobación inicial. Para instalar como PWA y probar el modo sin conexión, publica los archivos en un alojamiento HTTPS. El service worker no funciona al abrir file://.
+
+PUBLICACIÓN GRATUITA EN GITHUB PAGES
+1. Crea un repositorio nuevo en GitHub, por ejemplo prometeoproto.
+2. Sube los cuatro archivos a la raíz del repositorio.
+3. En Settings > Pages, selecciona Deploy from a branch.
+4. Elige la rama main y la carpeta /(root), y guarda.
+5. Espera a que GitHub Pages publique la URL HTTPS.
+6. Abre la URL en Chrome para Android. En el menú, selecciona Instalar aplicación o Añadir a pantalla de inicio.
+7. Para actualizar, reemplaza los archivos del repositorio y espera la publicación.
+
+PRUEBAS
+- Completar un diagnóstico.
+- Contestar bien y mal.
+- Salir durante una sesión y reanudarla.
+- Volver a una pregunta anterior y comprobar que no se duplica.
+- Exportar TXT y JSON.
+- Abrir una vez con conexión y probar luego modo avión.
+
+LÍMITES
+- Los datos quedan solo en el navegador/dispositivo; no hay cuentas ni sincronización.
+- El banco es demostrativo y no sustituye FCRI-Sp ni CADEP-E.
+- El ajuste de dificultad es por reglas; no es IA generativa ni tutoría inteligente completa.
+- El umbral del 70% y el mínimo de cuatro preguntas son parámetros técnicos provisionales, no puntos de corte validados.
+- Revisar el contenido epidemiológico y clínico con el equipo científico antes del uso educativo.
+- Esta versión no incorpora instrumentos psicométricos ni contenidos clínicos validados.

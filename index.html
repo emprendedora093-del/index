@@ -1,43 +1,66 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
-
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
-
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
-jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#105454"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><title>PROMETEO v3.1</title>
+<style>
+:root{--bg:#103d3d;--panel:#185353;--cyan:#55d5df;--text:#effafa;--muted:#b9d8d6;--good:#8bd49a;--warn:#ffd17b;--bad:#ff9999}*{box-sizing:border-box}body{margin:0;padding:16px;background:linear-gradient(135deg,#0c3032,#1b6662);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto}.panel{background:#ffffff0d;border:1px solid #ffffff28;border-radius:18px;padding:clamp(18px,4vw,34px)}h1,h2{color:var(--cyan)}h1{text-align:center;margin:0}h2{font-size:1.2rem}.sub{text-align:center;color:var(--muted);margin:0 0 24px}.note,.card{padding:16px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff24;margin:15px 0}.note{border-left:4px solid var(--cyan)}.warn{border-left-color:var(--warn)}button{border:0;border-radius:30px;padding:12px 18px;font:inherit;font-weight:700;background:var(--cyan);color:#073b3c;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.4}.secondary{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1 1 180px}.hidden{display:none!important}.muted{color:var(--muted);font-size:.88rem}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ffffff40;border-radius:20px;padding:4px 10px;font-size:.8rem}.pill.active{background:var(--cyan);color:#073b3c}.pill.done{color:var(--good)}.progress{height:8px;background:#ffffff25;border-radius:8px;margin:15px 0;overflow:hidden}.progress div{height:100%;background:var(--cyan);width:0}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}.tag{display:inline-block;background:var(--cyan);color:#073b3c;padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:bold}.question{font-weight:650;font-size:1.08rem}.option{display:flex;gap:10px;padding:12px;border:1px solid #ffffff35;border-radius:9px;margin:8px 0;cursor:pointer}.option input{accent-color:var(--cyan);margin-top:5px}.option.correct{border-color:var(--good);background:#8bd49a20}.option.incorrect{border-color:var(--bad);background:#ff999920}.feedback{padding:14px;border-left:4px solid var(--cyan);background:#55d5df16;border-radius:8px;margin-top:14px}.feedback.good{border-color:var(--good)}.feedback.bad{border-color:var(--bad)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.score{padding:15px;background:#ffffff0d;border-left:4px solid var(--cyan);border-radius:10px}.score.low{border-color:var(--bad)}.score.mid{border-color:var(--warn)}.score.high{border-color:var(--good)}.score strong{font-size:1.5rem}details{padding:12px;border:1px solid #ffffff30;border-radius:10px;margin:15px 0}summary{cursor:pointer;color:var(--cyan);font-weight:bold}.foot{text-align:center;color:var(--muted);font-size:.8rem;margin:18px}@media(max-width:500px){body{padding:9px}.actions{flex-direction:column}.actions button{width:100%}}
+</style></head><body><main>
+<section id="welcome" class="panel"><h1>PROMETEO</h1><p class="sub">Tutor educativo adaptativo · Detección precoz del cáncer de pulmón · v3.1</p>
+<div class="note"><b>Propósito</b><p>Explorar un recorrido formativo personalizado en conocimientos, práctica clínica y actitudes profesionales, mediante preguntas, retroalimentación y recomendaciones.</p></div>
+<div class="note warn"><b>Alcance del prototipo</b><p>Esta versión es demostrativa y no está validada. Su banco complementario no sustituye al FCRI-Sp ni al CADEP-E. Los contenidos clínicos y epidemiológicos deben ser revisados por el equipo experto antes de su uso docente. No ofrece recomendaciones para pacientes reales.</p></div>
+<p class="muted">El progreso se guarda en este navegador. No se envía a un servidor ni se sincroniza entre dispositivos.</p>
+<div class="actions"><button id="start">Iniciar diagnóstico formativo</button><button id="resume" class="secondary hidden">Reanudar sesión</button><button id="install" class="secondary hidden">Instalar PROMETEO</button></div></section>
+<section id="quiz" class="panel hidden"><div id="pills" class="pills"></div><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="bar"></div></div><div class="meta"><span id="dim"></span><span id="count"></span></div><div class="card"><span id="level" class="tag"></span><p id="question" class="question"></p><div id="options"></div><div id="feedback" aria-live="polite"></div></div><div class="actions"><button id="prev" class="secondary">← Anterior</button><button id="next" disabled>Comprobar respuesta</button><button id="save" class="secondary">Guardar y salir</button></div></section>
+<section id="results" class="panel hidden"><h1>Resultados formativos</h1><p class="sub">Resumen orientativo de la sesión</p><div id="scores" class="grid"></div><div class="card"><h2>Ruta de aprendizaje sugerida</h2><ul id="routes"></ul></div><div class="card"><h2>Perfil de la sesión</h2><p id="profile"></p></div><details><summary>Revisar respuestas</summary><div id="review"></div></details><div class="actions"><button id="again">Nueva sesión</button><button id="json" class="secondary">Exportar JSON</button><button id="txt" class="secondary">Exportar TXT</button></div></section><p class="foot">PROMETEO · Prototipo de investigación y desarrollo · v3.1</p></main>
+<script>
+"use strict";
+const V=31,K="pm31_session",H="pm31_history",MIN=4,CUT=.70;
+const BANK={
+"Conocimientos":[
+["C1","Baja","¿Qué signo respiratorio debe alertar sobre posible cáncer de pulmón en una persona de riesgo?",["Tos persistente que no responde al tratamiento habitual por más de 2-3 semanas.","Dolor torácico agudo súbito.","Fiebre alta con escalofríos.","Expectoración ocasional."],0,"La tos persistente puede ser un signo de alarma y requiere valoración contextualizada."],
+["C2","Baja","Si el perfil territorial registra casos en no fumadores, ¿qué implica para la anamnesis?",["Investigar solo tabaquismo.","Investigar otros factores de riesgo además del tabaquismo.","No preguntar por hábitos tóxicos.","Descartar la posibilidad en no fumadores."],1,"La anamnesis debe considerar otros factores y exposiciones pertinentes al contexto."],
+["C3","Media","¿Qué información debe recogerse sobre posibles exposiciones ocupacionales?",["Solo empleo actual.","Ocupaciones previas, duración y sustancias implicadas.","Solo tabaquismo.","Solo exposiciones mencionadas espontáneamente."],1,"La historia ocupacional debe ser sistemática."],
+["C4","Alta","¿Qué debe guiar la selección del estudio inicial ante sospecha clínica?",["Una regla única para todos.","Evaluación clínica, recursos y guía vigente aplicable.","Broncoscopia siempre como primer paso.","Evitar imagen."],1,"La selección debe seguir la guía vigente y el contexto asistencial."],
+["C5","Alta","Ante un hallazgo radiológico pulmonar sospechoso, ¿qué principio es correcto?",["Ignorarlo si no fuma.","Correlacionarlo clínicamente y activar la ruta diagnóstica vigente.","Esperar indefinidamente.","Considerarlo diagnóstico definitivo."],1,"Un hallazgo sospechoso requiere correlación y seguimiento según normativa."]
+],
+"Práctica clínica":[
+["P1","Baja","Ante síntomas persistentes y factores de riesgo, ¿qué principio orienta la conducta en atención primaria?",["Tratamiento sintomático sin reevaluación.","Evaluar, seleccionar estudios según guía y asegurar seguimiento.","Derivar a oncología a toda persona con tos.","Tranquilizar sin explorar riesgos."],1,"La atención integra evaluación, investigación pertinente y seguimiento."],
+["P2","Baja","¿Qué debe formar parte de una historia ocupacional completa?",["Solo trabajo actual.","Ocupaciones previas, tiempo y agentes implicados.","Solo tabaquismo.","Solo profesión declarada."],1,"La historia ocupacional sistemática aporta información relevante."],
+["P3","Media","¿Cómo explorar factores de riesgo territoriales?",["Lista idéntica sin contexto.","Indagar exposiciones personales y laborales pertinentes.","Solo antecedentes familiares.","Omitir exposiciones no relacionadas con tabaco."],1,"La contextualización considera exposiciones pertinentes sin atribuir causalidad automáticamente."],
+["P4","Alta","¿Qué principio debe guiar el examen físico ante sospecha clínica?",["Limitarse a auscultación.","Examen completo y dirigido, documentando hallazgos.","Omitirlo si hay radiografía.","Un examen normal excluye malignidad."],1,"El examen debe ser completo; un examen normal no descarta por sí solo enfermedad."],
+["P5","Alta","Al identificar un hallazgo que requiere evaluación especializada, ¿qué debe asegurar APS?",["Derivación sin datos.","Comunicación de hallazgos, documentación y continuidad.","Finalizar atención tras emitir orden.","Que el paciente gestione todo sin orientación."],1,"La coordinación y continuidad asistencial son componentes de una derivación segura."]
+],
+"Actitudes":[
+["A1","Baja","¿Qué actitud asumir ante síntomas persistentes en una persona no fumadora?",["Descartar por no fumar.","Mantener vigilancia e investigar otros factores pertinentes.","Evitar nuevas preguntas.","Actuar solo si solicita estudios."],1,"La vigilancia evita descartar prematuramente posibilidades diagnósticas."],
+["A2","Baja","¿Qué refleja compromiso con la detección precoz territorial?",["Esperar síntomas avanzados.","Actualizarse y aplicar críticamente información epidemiológica y guías.","Cumplir sin reflexión.","Derivar sin evaluación."],1,"La actualización y aplicación crítica favorecen una práctica responsable."],
+["A3","Media","¿Cómo comunicar la necesidad de estudios a una persona con sospecha?",["Usar tecnicismos sin explicar.","Ocultar información.","Informar con claridad, empatía y comprobar comprensión.","Delegar siempre."],2,"La comunicación clara y empática favorece decisiones informadas."],
+["A4","Alta","Una persona expresa temor y rechaza inicialmente un estudio. ¿Qué respuesta es más adecuada?",["Imponerlo.","Aceptar sin explorar.","Explorar preocupaciones, informar y respetar autonomía.","Finalizar la atención."],2,"La decisión compartida exige información y respeto a la autonomía."],
+["A5","Alta","¿Qué actitud expresa compromiso con la equidad?",["Priorizar por nivel educativo.","Identificar barreras y facilitar acceso equitativo.","Limitar orientación a quien puede pagar.","Atender solo a quienes viven cerca."],1,"La equidad exige reconocer barreras y contribuir a una atención accesible."]
+]};
+const D=Object.keys(BANK),$=id=>document.getElementById(id);
+let s={id:null,order:[],di:0,qi:0,items:{},answers:{},difficulty:"Media",streak:0,started:null},installPrompt=null;
+function copy(x){return JSON.parse(JSON.stringify(x))}
+function save(){try{localStorage.setItem(K,JSON.stringify({v:V,at:Date.now(),s}))}catch(e){console.warn(e)}}
+function saved(){try{let x=JSON.parse(localStorage.getItem(K)||"null");return x&&x.v===V&&Date.now()-x.at<604800000?x.s:null}catch(e){return null}}
+function clear(){try{localStorage.removeItem(K)}catch(e){}}
+function screen(n){["welcome","quiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==n))}
+function dim(){return s.order[s.di]}function list(){return s.items[dim()]||[]}function q(){return list()[s.qi]}function rec(x){return s.answers[x.id]||null}
+function stats(d){let a=(s.items[d]||[]).map(x=>s.answers[x.id]).filter(Boolean),c=a.filter(x=>x.ok).length;return{total:a.length,correct:c,pct:a.length?c/a.length:0}}
+function used(d){return(s.items[d]||[]).map(x=>x.id)}
+function pick(d){let pool=BANK[d].filter(x=>!used(d).includes(x[0]));if(!pool.length)return null;let same=pool.filter(x=>x[1]===s.difficulty);let x=(same.length?same:pool)[Math.floor(Math.random()*(same.length?same:pool).length)];return{id:x[0],level:x[1],text:x[2],options:x[3],correct:x[4],feedback:x[5]}}
+function ensure(){let d=dim();if(!s.items[d])s.items[d]=[];if(!s.items[d][s.qi]){let x=pick(d);if(x)s.items[d][s.qi]=x}}
+function done(d){let z=stats(d);return(z.total>=MIN&&z.pct>=CUT)||used(d).length>=BANK[d].length}
+function begin(random=false){s={id:"PM-"+Date.now(),order:random?shuffle(D):D.slice(),di:0,qi:0,items:Object.fromEntries(D.map(x=>[x,[]])),answers:{},difficulty:"Media",streak:0,started:new Date().toISOString()};ensure();save();screen("quiz");render()}
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function render(){ensure();let d=dim(),x=q();if(!x){advanceDim();return} $("pills").innerHTML="";s.order.forEach((v,i)=>{let e=document.createElement("span");e.className="pill"+(i===s.di?" active":i<s.di?" done":"");e.textContent=v;$("pills").append(e)});let completed=s.order.slice(0,s.di).reduce((n,v)=>n+stats(v).total,0)+stats(d).total,all=D.reduce((n,v)=>n+BANK[v].length,0),pct=Math.round(completed/all*100);$("bar").style.width=pct+"%";$("progress").setAttribute("aria-valuenow",pct);$("dim").textContent="Dimensión: "+d;$("count").textContent="Respondidas: "+stats(d).total;$("level").textContent="Dificultad: "+x.level;$("question").textContent=x.text;$("options").innerHTML="";$("feedback").innerHTML="";x.options.forEach((v,i)=>{let l=document.createElement("label");l.className="option";let r=document.createElement("input");r.type="radio";r.name="resp";r.value=i;r.disabled=!!rec(x);let t=document.createElement("span");t.textContent=v;l.append(r,t);$("options").append(l)});if(rec(x)){let a=rec(x),r=document.querySelector('input[name="resp"][value="'+a.selected+'"]');if(r)r.checked=true;feedback(x,a);$("next").disabled=false;$("next").textContent="Continuar"}else{$("next").disabled=true;$("next").textContent="Comprobar respuesta"}$("prev").disabled=s.qi===0}
+$("options").addEventListener("change",()=>{if(!rec(q()))$("next").disabled=false});
+function feedback(x,a){document.querySelectorAll(".option").forEach((l,i)=>{if(i===x.correct)l.classList.add("correct");if(i===a.selected&&!a.ok)l.classList.add("incorrect")});let b=document.createElement("div");b.className="feedback "+(a.ok?"good":"bad");let h=document.createElement("b");h.textContent=a.ok?"Respuesta correcta":"Respuesta incorrecta";let p=document.createElement("p");p.textContent=x.feedback;b.append(h,p);if(!a.ok){let n=document.createElement("p");n.className="muted";n.textContent="Lee la explicación y reflexiona antes de continuar. En esta versión no se repite automáticamente el mismo ítem.";b.append(n)}$("feedback").append(b)}
+function next(){let x=q(),d=dim(),a=rec(x);if(!a){let r=document.querySelector('input[name="resp"]:checked');if(!r)return;let selected=+r.value,ok=selected===x.correct;s.answers[x.id]={selected,ok,dim:d};if(ok){s.streak++;if(s.streak>=2){s.difficulty=s.difficulty==="Baja"?"Media":"Alta";s.streak=0}}else{s.streak=0;s.difficulty=s.difficulty==="Alta"?"Media":"Baja"}save();render();$("next").textContent="Continuar";return}if(done(d)){advanceDim();return}s.qi++;ensure();save();render()}
+function advanceDim(){if(s.di<D.length-1){s.di++;s.qi=0;s.difficulty="Media";s.streak=0;ensure();save();render()}else finish()}
+function prev(){if(s.qi>0){s.qi--;save();render()}}
+function finish(){clear();let dims={};D.forEach(d=>dims[d]=stats(d));let total=D.reduce((n,d)=>n+dims[d].total,0),correct=D.reduce((n,d)=>n+dims[d].correct,0),result={id:s.id,at:new Date().toISOString(),dims,overall:total?Math.round(correct/total*100):0};try{let h=JSON.parse(localStorage.getItem(H)||"[]");h.push(result);localStorage.setItem(H,JSON.stringify(h.slice(-20)))}catch(e){}screen("results");showResults(result)}
+function showResults(r){$("scores").innerHTML="";D.forEach(d=>{let x=r.dims[d],p=Math.round(x.pct*100),e=document.createElement("div");e.className="score "+(p>=70?"high":p>=40?"mid":"low");let h=document.createElement("h3");h.textContent=d;let b=document.createElement("strong");b.textContent=p+"%";let m=document.createElement("p");m.className="muted";m.textContent=x.correct+" de "+x.total+" correctas";e.append(h,b,m);$("scores").append(e)});$("routes").innerHTML="";let text={"Conocimientos":"Revisar factores de riesgo, signos de alarma y guías clínicas vigentes; contrastar con el perfil epidemiológico territorial.","Práctica clínica":"Trabajar casos simulados de anamnesis, historia ocupacional, examen físico, interpretación y derivación conforme a protocolos.","Actitudes":"Realizar ejercicios reflexivos sobre comunicación empática, autonomía, vigilancia clínica y equidad."};let weak=false;D.forEach(d=>{if(r.dims[d].pct<CUT){weak=true;let li=document.createElement("li");li.textContent=d+": "+text[d];$("routes").append(li)}});if(!weak){let li=document.createElement("li");li.textContent="Las tres dimensiones alcanzaron el umbral operativo de esta demostración. Continuar con casos integradores y evaluación formativa.";$("routes").append(li)}$("profile").textContent="Resultado global: "+r.overall+"%. Se respondieron "+Object.values(r.dims).reduce((n,x)=>n+x.total,0)+" preguntas. Es un resultado orientativo, no una clasificación validada de competencia."; $("review").innerHTML="";s.order.forEach(d=>(s.items[d]||[]).forEach(x=>{let a=rec(x);if(!a)return;let c=document.createElement("div");c.className="card";let p=document.createElement("p");p.textContent=d+" · "+x.text;let z=document.createElement("p");z.textContent=(a.ok?"Correcta: ":"Incorrecta: ")+x.options[a.selected];let f=document.createElement("p");f.className="muted";f.textContent=x.feedback;c.append(p,z,f);$("review").append(c)}))}
+function exportFile(kind){let data={version:"3.1-prototype",sessionId:s.id,exportedAt:new Date().toISOString(),answers:s.order.flatMap(d=>(s.items[d]||[]).map(x=>({dimension:d,id:x.id,question:x.text,selected:x.options[rec(x)?.selected],correctAnswer:x.options[x.correct],isCorrect:rec(x)?.ok})).filter(x=>x.isCorrect!==undefined)),dimensions:Object.fromEntries(D.map(d=>[d,stats(d)]))};let content=kind==="json"?JSON.stringify(data,null,2):"PROMETEO v3.1\n"+data.answers.map(a=>`[${a.isCorrect?"CORRECTA":"INCORRECTA"}] ${a.dimension}: ${a.question}\nRespuesta: ${a.selected}\nEsperada: ${a.correctAnswer}`).join("\n\n");let blob=new Blob([content],{type:(kind==="json"?"application/json":"text/plain")+";charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="prometeo_resultados."+(kind==="json"?"json":"txt");document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$("start").onclick=()=>begin(false);$("resume").onclick=()=>{let x=saved();if(!x){alert("No hay sesión recuperable.");return}Object.assign(s,x);screen("quiz");render()};$("next").onclick=next;$("prev").onclick=prev;$("save").onclick=()=>{save();screen("welcome");welcome()};$("again").onclick=()=>begin(false);$("json").onclick=()=>exportFile("json");$("txt").onclick=()=>exportFile("txt");
+function welcome(){$("resume").classList.toggle("hidden",!saved())}welcome();
+if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("install").classList.remove("hidden")});$("install").onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$("install").classList.add("hidden")}};
+</script></body></html>
